@@ -1,0 +1,21 @@
+services:
+  autosoc-engine:
+    build: .
+    container_name: autosoc-engine
+    env_file:
+      - .env
+    volumes:
+      - ./logs:/app/logs
+      - ./reports:/app/reports
+      - ./rules:/app/rules:ro
+    restart: unless-stopped
+
+  attack-simulator:
+    build: .
+    container_name: autosoc-simulator
+    profiles: ["demo"]
+    env_file:
+      - .env
+    volumes:
+      - ./logs:/app/logs
+    command: ["python", "-m", "src.attack_simulator"]

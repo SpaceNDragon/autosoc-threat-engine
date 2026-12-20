@@ -1,0 +1,33 @@
+rules:
+  - id: SOC-001
+    name: SSH Brute Force Attempt
+    description: Detects repeated failed SSH authentication attempts from a single IP
+    severity: HIGH
+    mitre_tactic: Credential Access
+    mitre_technique: T1110.001
+    pattern: "Failed password for"
+    threshold: 5
+    window_seconds: 60
+    action: block_and_alert
+
+  - id: SOC-002
+    name: SQL Injection Probe
+    description: Detects common SQL injection payloads in web access logs
+    severity: CRITICAL
+    mitre_tactic: Initial Access
+    mitre_technique: T1190
+    pattern: "(?:UNION(?:\\s|%20)+SELECT|OR(?:\\s|%20)+1=1|'--)"
+    threshold: 1
+    window_seconds: 60
+    action: block_and_alert
+
+  - id: SOC-003
+    name: Directory Traversal Attempt
+    description: Detects attempts to escape web root and read sensitive system files
+    severity: HIGH
+    mitre_tactic: Discovery
+    mitre_technique: T1083
+    pattern: "(?:\\.\\./|\\.\\.%2f|/etc/passwd)"
+    threshold: 1
+    window_seconds: 60
+    action: alert_only
